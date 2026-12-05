@@ -22,6 +22,10 @@ class BasePage:
             EC.visibility_of_element_located(locator)
         )
 
+    @allure.step("Найти элементы по локатору: {locator}")
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)
+
     @allure.step("Кликнуть по элементу: {locator}")
     def click_element(self, locator, timeout=15):
         element = WebDriverWait(self.driver, timeout).until(
@@ -58,6 +62,14 @@ class BasePage:
             )
         except TimeoutException:
             return False
+
+    def wait_until(self, condition, timeout=15, ignore_timeout=False):
+        try:
+            return WebDriverWait(self.driver, timeout).until(condition)
+        except TimeoutException:
+            if ignore_timeout:
+                return None
+            raise
 
     @allure.step("Перетащить элемент {source_locator} в область {target_locator}")
     def drag_and_drop_element(self, source_locator, target_locator):

@@ -37,7 +37,7 @@ class TestMainFunctionality:
         main_page = MainPage(driver)
         main_page.open_url(Urls.BASE_URL)
 
-        main_page.click_first_bun_ingredient()
+        main_page.click_bun_ingredient()
 
         assert main_page.is_ingredient_modal_displayed()
 
@@ -45,7 +45,7 @@ class TestMainFunctionality:
     def test_close_ingredient_modal_by_cross_button(self, driver):
         main_page = MainPage(driver)
         main_page.open_url(Urls.BASE_URL)
-        main_page.click_first_bun_ingredient()
+        main_page.click_bun_ingredient()
 
         is_closed = main_page.close_modal()
 
@@ -55,9 +55,9 @@ class TestMainFunctionality:
     def test_add_ingredient_to_order_increases_counter(self, driver):
         main_page = MainPage(driver)
         main_page.open_url(Urls.BASE_URL)
-        initial_count = main_page.get_first_bun_counter_value()
+        initial_count = main_page.get_bun_counter_value()
 
-        main_page.add_first_bun_to_order()
-        updated_count = main_page.get_first_bun_counter_value()
+        main_page.add_bun_to_order()
+        updated_count = main_page.get_bun_counter_value()
 
         assert updated_count > initial_count

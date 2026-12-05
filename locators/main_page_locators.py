@@ -7,10 +7,14 @@ class MainPageLocators:
     CONSTRUCTOR_TITLE = (By.XPATH, ".//h1[text()='Соберите бургер']")
     CREATE_ORDER_BUTTON = (By.XPATH, ".//button[text()='Оформить заказ']")
 
-    FIRST_BUN_INGREDIENT = (By.XPATH, "(.//a[contains(@class, 'BurgerIngredient_ingredient')])[1]")
-    FIRST_BUN_COUNTER = (
+    BUN_INGREDIENT = (
         By.XPATH,
-        "(.//a[contains(@class, 'BurgerIngredient_ingredient')])[1]//p[contains(@class, 'counter_counter__num')]"
+        ".//a[contains(@class, 'BurgerIngredient_ingredient')][.//p[text()='Краторная булка N-200i']]"
+    )
+    BUN_COUNTER = (
+        By.XPATH,
+        ".//a[contains(@class, 'BurgerIngredient_ingredient')][.//p[text()='Краторная булка N-200i']]"
+        "//p[contains(@class, 'counter_counter__num')]"
     )
     CONSTRUCTOR_BASKET = (By.XPATH, ".//section[contains(@class, 'BurgerConstructor_basket')]")
 
