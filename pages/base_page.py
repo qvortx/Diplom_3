@@ -63,6 +63,7 @@ class BasePage:
         except TimeoutException:
             return False
 
+    @allure.step("Дождаться выполнения условия")
     def wait_until(self, condition, timeout=15, ignore_timeout=False):
         try:
             return WebDriverWait(self.driver, timeout).until(condition)

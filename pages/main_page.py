@@ -51,6 +51,7 @@ class MainPage(BasePage):
         self.wait_for_element_invisible(MainPageLocators.MODAL_OVERLAY)
         self.click_element(MainPageLocators.CREATE_ORDER_BUTTON)
 
+    @allure.step("Получить актуальный номер оформленного заказа")
     def _get_ready_order_number(self, _):
         elements = self.find_elements(MainPageLocators.ORDER_MODAL_NUMBER)
         if not elements or not elements[0].is_displayed():

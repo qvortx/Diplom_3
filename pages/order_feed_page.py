@@ -35,6 +35,7 @@ class OrderFeedPage(BasePage):
         )
         return self.get_today_orders_count()
 
+    @allure.step("Получить список номеров заказов в разделе 'В работе'")
     def _get_in_progress_order_numbers(self):
         items = self.find_elements(OrderFeedLocators.ORDERS_IN_PROGRESS_ITEMS)
         numbers = []
@@ -44,6 +45,7 @@ class OrderFeedPage(BasePage):
                 numbers.append(text.lstrip("0"))
         return numbers
 
+    @allure.step("Проверить наличие заказа {expected_number} в разделе 'В работе'")
     def _has_order_in_progress(self, expected_number):
         def check(_):
             return expected_number in self._get_in_progress_order_numbers()
